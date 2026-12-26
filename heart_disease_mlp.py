@@ -1,19 +1,3 @@
-"""
-CM4310 Mini Project: Heart Disease Risk Classification Using a Multilayer Perceptron
-Dataset: UCI Heart Disease (id=45), Cleveland subset, 303 patients.
-
-Run:  python heart_disease_mlp.py
-All plots and tables are saved in the "outputs" folder.
-
-Order of the script
-  Task 1  Inspect data quality
-  Task 2  Missing values and outliers
-  Task 3  Encoding and train/test split (split happens before anything is fitted)
-  Task 4  MLP model (preprocessing + MLPClassifier in one pipeline)
-  Task 6  Controlled experiments (a) scaling, (b) hidden neurons and depth
-  Task 5  Final model on the test set (run last, because the final
-          architecture is chosen from the Task 6b cross-validation results)
-"""
 from pathlib import Path
 
 import matplotlib
@@ -56,13 +40,15 @@ def header(title):
 
 
 # ======================================================================
+
+
 # Load data
 # ======================================================================
 heart_disease = fetch_ucirepo(id=45)
 X = heart_disease.data.features
 y = heart_disease.data.targets
 
-# ======================================================================
+
 # Task 1: Inspect data quality
 # ======================================================================
 header("TASK 1: DATA QUALITY")
@@ -112,7 +98,7 @@ for a in ax:
                    ha="center", va="bottom")
 save_plot("class_distribution.png")
 
-# ======================================================================
+
 # Task 2: Missing values and noise/outliers
 # ======================================================================
 header("TASK 2: MISSING VALUES AND OUTLIERS")
@@ -163,7 +149,7 @@ print("all within medically possible ranges, and removing them would shrink an")
 print("already small dataset. StandardScaler (fitted on training data) puts all")
 print("numeric features on a comparable scale for the MLP.")
 
-# ======================================================================
+
 # Task 3: Encoding and train/test split
 # ======================================================================
 header("TASK 3: ENCODING AND TRAIN/TEST SPLIT")
@@ -198,7 +184,7 @@ print(f"\nEncoding: {len(num_cols)} numeric + {len(nom_cols)} nominal (one-hot) 
 print("Model input features:", [f.split("__")[1] for f in feat_names])
 
 
-# ======================================================================
+
 # Task 4: MLP model
 # ======================================================================
 def make_model(hidden=(16,), scale=True):
@@ -210,7 +196,7 @@ def make_model(hidden=(16,), scale=True):
                         alpha=1e-4,             # L2 penalty (sklearn default)
                         max_iter=2000,
                         random_state=SEED)
-    # Output: one logistic (sigmoid) unit, trained with binary cross-entropy (log-loss)
+    
     return Pipeline([("prep", make_preprocessor(scale)), ("mlp", mlp)])
 
 
@@ -221,7 +207,7 @@ print("Output layer: 1 neuron, logistic (sigmoid) activation -> P(disease)")
 print("Loss: binary cross-entropy (log-loss) | Optimizer: Adam (lr=0.001)")
 print(f"Max epochs: 2000 with early stop when loss stops improving | Seed: {SEED}")
 
-# ======================================================================
+
 # Task 6: Controlled experiments
 # ======================================================================
 cv = RepeatedStratifiedKFold(n_splits=5, n_repeats=3, random_state=SEED)
@@ -310,16 +296,14 @@ axes[1].set_xlabel("(layer 1, layer 2) neurons")
 axes[0].legend(loc="lower left")
 save_plot("neurons.png")
 
-# Choose the final architecture from CROSS-VALIDATION only (never the test set).
-# The smallest network within 0.01 of the best validation accuracy is chosen,
-# because a smaller network overfits less and the differences are within noise.
+
 best_val = exp_b["val_acc"].max()
 candidates = exp_b[exp_b["val_acc"] >= best_val - 0.01].sort_values("params")
 FINAL_HIDDEN = configs[int(candidates.index[0])]
 print(f"\nBest validation accuracy: {best_val:.3f}. Chosen architecture: {FINAL_HIDDEN} "
       f"(smallest network within 0.01 of the best)")
 
-# ======================================================================
+
 # Task 5: Final model, confusion matrix and metrics on the test set
 # ======================================================================
 header("TASK 5: FINAL MODEL ON THE TEST SET")
@@ -354,3 +338,5 @@ disp.ax_.set_ylabel("True label")
 save_plot("confusion_matrix.png")
 
 print("\nDone. Plots and tables are in:", OUT)
+
+# ======================================================================
