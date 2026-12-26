@@ -1,0 +1,10 @@
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+
+# Local files not needed in the repository
+results.txt
+*.docx
+*.pdf

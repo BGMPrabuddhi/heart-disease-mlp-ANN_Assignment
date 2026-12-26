@@ -1,0 +1,12 @@
+Final model: hidden layers (2,)
+
+              precision    recall  f1-score   support
+
+  No disease      0.897     0.788     0.839        33
+     Disease      0.781     0.893     0.833        28
+
+    accuracy                          0.836        61
+   macro avg      0.839     0.840     0.836        61
+weighted avg      0.844     0.836     0.836        61
+
+TN=26 FP=7 FN=3 TP=25

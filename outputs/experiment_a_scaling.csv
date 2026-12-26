@@ -1,0 +1,3 @@
+config,params,train_acc,val_acc,val_std,gap,val_recall,val_f1,test_acc
+Raw (no scaling),385,0.541,0.541,0.006,-0.0,0.0,0.0,0.541
+Standardized,385,0.991,0.773,0.051,0.219,0.741,0.749,0.787

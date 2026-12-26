@@ -1,0 +1,14 @@
+,uci_type,pandas_dtype,treated_as,unique_values,missing,missing_%
+age,Integer,int64,Numeric,41,0,0.0
+sex,Categorical,int64,Binary (0/1),2,0,0.0
+cp,Categorical,int64,Nominal (one-hot),4,0,0.0
+trestbps,Integer,int64,Numeric,50,0,0.0
+chol,Integer,int64,Numeric,152,0,0.0
+fbs,Categorical,int64,Binary (0/1),2,0,0.0
+restecg,Categorical,int64,Nominal (one-hot),3,0,0.0
+thalach,Integer,int64,Numeric,91,0,0.0
+exang,Categorical,int64,Binary (0/1),2,0,0.0
+oldpeak,Integer,float64,Numeric,40,0,0.0
+slope,Categorical,int64,Nominal (one-hot),3,0,0.0
+ca,Integer,float64,Numeric,4,4,1.32
+thal,Categorical,float64,Nominal (one-hot),3,2,0.66
