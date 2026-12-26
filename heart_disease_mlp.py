@@ -161,7 +161,7 @@ print(f"Train: {X_train.shape[0]} rows | Test: {X_test.shape[0]} rows (stratifie
 print("Train class balance:", y_train.value_counts().sort_index().to_dict(),
       "| Test class balance:", y_test.value_counts().sort_index().to_dict())
 print("Validation: 5-fold stratified cross-validation repeated 3 times on the")
-print("training set (the test set is used only once, for the final model).")
+print("training set (test scores are reported but not used to choose the model).")
 
 
 def make_preprocessor(scale=True):
